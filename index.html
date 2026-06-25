@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Kaiden & Orven - Happy 5th! 🌊</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=La+Belle+Aurore&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="page-transition"></div>
+
+    <div id="music-player" class="ocean-pill">
+      <button id="music-btn" class="shell-btn">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      </button>
+      <div class="music-info">
+        <span class="music-title">5 Months of Waves</span>
+        <span class="music-artist">Kaiden & Orven</span>
+      </div>
+    </div>
+
+    <div id="app-content">
+      <canvas id="water-canvas"></canvas>
+
+      <main class="shoreline-container">
+        <div class="compass-navigation">
+          <p class="compass-hint">Where to next, love?</p>
+          <div class="compass-base">
+            <div class="compass-needle"></div>
+            <a href="moments.html" class="compass-point north" data-nav>
+              <span class="point-label">Our Memories</span>
+            </a>
+            <a href="letter.html" class="compass-point south" data-nav>
+              <span class="point-label">Sweet Letter</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sand-carving">
+          <h1 class="sand-text">Kaiden & Orven</h1>
+          <p class="sand-sub">
+            Happy 5th Monthversary! Still getting butterflies every time I see
+            you. ✨
+          </p>
+          <div class="sand-wave-wash"></div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

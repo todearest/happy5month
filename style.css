@@ -1,0 +1,754 @@
+/* ============================================
+   THE OCEAN & BEACH AESTHETIC 
+   (Fluid Layouts, True Modals, Pure Elegance)
+   ============================================ */
+
+:root {
+  --sand-light: #e6d3c0;
+  --sand-dark: #c5a88c;
+  --water-light: #a8d5e5;
+  --water-deep: #4a8fae;
+  --abyss: #0d1b2a;
+  --text-dark: #1b263b;
+  --text-sand: #8b6e50;
+
+  --font-title: "Cinzel", serif;
+  --font-body: "Cormorant Garamond", serif;
+  --font-hand: "La Belle Aurore", cursive;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--sand-light);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- SPA Transition --- */
+#page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--abyss);
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+#page-transition.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --- Persistent Music Player (Elegant Shell Design) --- */
+.ocean-pill {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 40px;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  z-index: 9990;
+}
+.shell-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--water-deep);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.shell-btn:active {
+  transform: scale(0.9);
+}
+.music-info {
+  display: flex;
+  flex-direction: column;
+}
+.music-title {
+  font-family: var(--font-title);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-dark);
+}
+.music-artist {
+  font-family: var(--font-hand);
+  font-size: 13px;
+  color: var(--water-deep);
+}
+.dark-mode .music-title {
+  color: white;
+}
+.dark-mode .music-artist {
+  color: var(--water-light);
+}
+
+/* --- Global Nav Return --- */
+.nav-return {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  z-index: 100;
+  transition: opacity 0.3s;
+}
+.nav-return:hover {
+  opacity: 0.6;
+}
+.dark-return {
+  color: white;
+}
+
+/* --- Interactive Global Canvas Background --- */
+#water-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================
+   INDEX: THE SHORELINE
+   ============================================ */
+.shoreline-container {
+  height: 100dvh; /* Dynamic viewport height for perfect mobile fit */
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8vh; /* Naturally spaces the compass and text */
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(168, 213, 229, 0.7) 0%,
+    rgba(230, 211, 192, 0.8) 100%
+  );
+  padding: 20px;
+}
+
+/* --- The Compass Navigation --- */
+.compass-navigation {
+  text-align: center;
+  width: 100%;
+}
+.compass-hint {
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+  font-style: italic;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+.compass-base {
+  position: relative;
+  width: clamp(160px, 40vw, 200px);
+  height: clamp(160px, 40vw, 200px);
+  margin: 0 auto;
+  border: 1px solid rgba(27, 38, 59, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+}
+.compass-needle {
+  position: absolute;
+  top: 10%;
+  left: 49%;
+  width: 2%;
+  height: 80%;
+  background: linear-gradient(
+    to bottom,
+    var(--water-deep) 50%,
+    var(--sand-dark) 50%
+  );
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  animation: floatNeedle 4s ease-in-out infinite;
+}
+@keyframes floatNeedle {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Glassmorphism Buttons */
+.compass-point {
+  position: absolute;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 8px 20px;
+  border-radius: 30px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.compass-point:hover {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--water-deep);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+.north {
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.north:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+.south {
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.south:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* --- The Sand Text --- */
+.sand-carving {
+  text-align: center;
+  width: 100%;
+  position: relative;
+}
+.sand-text {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.1;
+  color: transparent;
+  text-shadow:
+    1px 1px 2px rgba(255, 255, 255, 0.6),
+    -1px -1px 3px rgba(139, 110, 80, 0.5);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.sand-sub {
+  font-family: var(--font-hand);
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  color: var(--text-sand);
+  opacity: 0.9;
+}
+.sand-wave-wash {
+  position: absolute;
+  top: -50px;
+  left: -20%;
+  width: 150%;
+  height: 200px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  opacity: 0;
+  transform: skewY(-5deg);
+  pointer-events: none;
+  animation: washOver 8s ease-in-out infinite;
+}
+@keyframes washOver {
+  0% {
+    transform: translateY(100px) skewY(-5deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-150px) skewY(-5deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-150px);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   MOMENTS: BOTTLES IN THE SHALLOWS
+   ============================================ */
+.bottles-container {
+  min-height: 100vh;
+  padding: 100px 20px 60px 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(168, 213, 229, 0.4) 0%,
+    rgba(168, 213, 229, 0.8) 100%
+  );
+}
+.bottle-shelf-title {
+  text-align: center;
+  margin-bottom: 60px;
+  color: var(--text-dark);
+}
+.bottle-shelf-title h2 {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  letter-spacing: 3px;
+}
+.bottle-shelf-title p {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--water-deep);
+}
+
+.bottle-ocean-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.glass-bottle {
+  position: relative;
+  width: 120px;
+  height: 300px;
+  cursor: pointer;
+  animation: bobbing 4s ease-in-out infinite alternate;
+  perspective: 1000px;
+}
+@keyframes bobbing {
+  0% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+.bottle-visual {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(2px);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px 20px 10px 10px;
+  box-shadow:
+    inset 10px 0 20px rgba(255, 255, 255, 0.3),
+    5px 15px 30px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.5s;
+}
+.bottle-visual::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 20px;
+  background: #8b6e50;
+  border-radius: 3px;
+}
+
+/* --- THE MODAL UPGRADE: Centered Bottle Message --- */
+.glass-bottle.opened {
+  animation: none !important;
+  perspective: none !important;
+  transform: none !important;
+  z-index: 9999;
+}
+.glass-bottle.opened::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(13, 27, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: -1;
+  cursor: pointer;
+}
+.bottle-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.1);
+  width: 280px;
+  background: white;
+  padding: 15px 15px 30px 15px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.glass-bottle.opened .bottle-visual {
+  opacity: 0;
+  pointer-events: none;
+}
+.glass-bottle.opened .bottle-message {
+  position: fixed;
+  top: 50vh;
+  left: 50vw;
+  transform: translate(-50%, -50%) scale(1);
+  width: 85vw;
+  max-width: 320px;
+  opacity: 1;
+  pointer-events: all;
+  z-index: 10000;
+}
+
+.polaroid-ocean {
+  position: relative;
+}
+.polaroid-ocean img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  filter: sepia(10%);
+}
+.couple-tag {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-title);
+  font-size: 0.6rem;
+  padding: 4px 8px;
+  letter-spacing: 1px;
+}
+.bottle-story {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--text-dark);
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* ============================================
+   LETTER: TIDES AND STARS
+   ============================================ */
+.ocean-depths-container {
+  background: var(--abyss);
+  color: white;
+}
+
+/* --- Section 1: Floating Paper --- */
+.floating-paper-section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 15vh;
+  background: linear-gradient(180deg, var(--water-deep) 0%, var(--abyss) 100%);
+}
+.floating-parchment {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-dark);
+  width: 90%;
+  max-width: 650px;
+  padding: 50px;
+  border-radius: 4px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  animation: floatPaper 6s ease-in-out infinite alternate;
+}
+@keyframes floatPaper {
+  0% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(-20px) rotate(1deg);
+  }
+}
+
+.parchment-date {
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  border-bottom: 1px solid var(--water-light);
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+.parchment-salutation {
+  font-family: var(--font-hand);
+  font-size: 2.5rem;
+  color: var(--water-deep);
+  margin-bottom: 20px;
+}
+.typing-container {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  min-height: 300px;
+}
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--text-dark);
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.scroll-down-hint {
+  margin-top: auto;
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.6;
+}
+.scroll-down-hint span {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+.dive-line {
+  width: 1px;
+  height: 60px;
+  background: white;
+  animation: diveDown 2s infinite;
+}
+@keyframes diveDown {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.1% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* --- Section 2: Tide Pool (Tap Reveal) --- */
+.tide-pool-section {
+  min-height: 80vh;
+  padding: 100px 20px;
+  text-align: center;
+  background: var(--abyss);
+}
+.tide-pool-intro h2 {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  color: var(--water-light);
+}
+.tide-pool-intro p {
+  font-style: italic;
+  opacity: 0.7;
+  margin-bottom: 60px;
+}
+
+.tide-pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.pool-ripple-box {
+  position: relative;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.pool-surface {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(74, 143, 174, 0.2) 0%,
+    transparent 70%
+  );
+  transition: opacity 0.5s;
+}
+.pool-secret {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  padding: 20px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pool-ripple-box.revealed .pool-surface {
+  opacity: 0;
+}
+.pool-ripple-box.revealed .pool-secret {
+  opacity: 1;
+  transform: scale(1);
+  color: var(--water-light);
+}
+
+/* --- Section 3: Stargazing (Scroll Reveal Stars) --- */
+.stargazing-section {
+  min-height: 100vh;
+  position: relative;
+  padding: 100px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+.night-sky-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+.stargazing-content {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.stars-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  color: #fff;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+}
+.stars-sub {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--water-light);
+  margin-bottom: 80px;
+}
+
+.constellation-path {
+  border-left: 1px dashed rgba(255, 255, 255, 0.2);
+  margin-left: 20px;
+  padding-bottom: 50px;
+}
+.star-node {
+  position: relative;
+  padding-left: 40px;
+  margin-bottom: 60px;
+  text-align: left;
+}
+.star-dot {
+  position: absolute;
+  left: -6px;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.4);
+}
+.star-text h3 {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  color: var(--water-light);
+}
+.star-text p {
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+.final-signature {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+  margin-top: 50px;
+  text-align: center;
+}
+.final-signature span {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--water-light);
+  margin-top: 10px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Scroll Reveal Animations */
+.reveal-star {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+.reveal-star.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   MOBILE RESPONSIVENESS
+   ============================================ */
+@media (max-width: 768px) {
+  .bottle-ocean-grid {
+    gap: 20px;
+  }
+  .glass-bottle {
+    width: 90px;
+    height: 220px;
+  }
+  .floating-parchment {
+    padding: 30px 20px;
+  }
+  .parchment-salutation {
+    font-size: 2rem;
+  }
+  .constellation-path {
+    margin-left: 10px;
+  }
+}

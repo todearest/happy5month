@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>5 Months of Chaos & Love</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=La+Belle+Aurore&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="page-transition"></div>
+
+    <div id="music-player" class="ocean-pill">
+      <button id="music-btn" class="shell-btn">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      </button>
+      <div class="music-info">
+        <span class="music-title">5 Months of Waves</span>
+        <span class="music-artist">Kaiden & Orven</span>
+      </div>
+    </div>
+
+    <div id="app-content">
+      <canvas id="water-canvas"></canvas>
+
+      <main class="bottles-container">
+        <a href="index.html" class="nav-return" data-nav>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Back to Shore
+        </a>
+
+        <div class="bottle-shelf-title">
+          <h2>Core Memories</h2>
+          <p>Tap a bottle to see our messy, beautiful moments.</p>
+        </div>
+
+        <div class="bottle-ocean-grid">
+          <!-- Bottle 1: Cool Studio -->
+          <div class="glass-bottle">
+            <div class="bottle-visual"></div>
+            <div class="bottle-message">
+              <div class="polaroid-ocean">
+                <img
+                  src="asset/1.jpg"
+                  alt="Us"
+                  onerror="this.src = 'https://picsum.photos/400'"
+                />
+                <span class="couple-tag">Kaiden & Orven</span>
+              </div>
+              <p class="bottle-story">
+                Serving looks! 😎 Padahal aslinya kita nempel terus gak mau
+                lepas dari satu sama lain.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottle 2: Stadium -->
+          <div class="glass-bottle" style="animation-delay: 0.5s">
+            <div class="bottle-visual"></div>
+            <div class="bottle-message">
+              <div class="polaroid-ocean">
+                <img
+                  src="asset/2.jpg"
+                  alt="Us"
+                  onerror="this.src = 'https://picsum.photos/401'"
+                />
+                <span class="couple-tag">Kaiden & Orven</span>
+              </div>
+              <p class="bottle-story">
+                Stadium dates and chaotic energy. Nothing beats cheering out
+                loud when I'm with you!
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottle 3: Fixing Shirt -->
+          <div class="glass-bottle" style="animation-delay: 1.2s">
+            <div class="bottle-visual"></div>
+            <div class="bottle-message">
+              <div class="polaroid-ocean">
+                <img
+                  src="asset/3.jpg"
+                  alt="Us"
+                  onerror="this.src = 'https://picsum.photos/402'"
+                />
+                <span class="couple-tag">Kaiden & Orven</span>
+              </div>
+              <p class="bottle-story">
+                It’s always the little things. Makasih ya selalu perhatiin
+                hal-hal kecil dari aku. You're the sweetest.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottle 4: Sanrio -->
+          <div class="glass-bottle" style="animation-delay: 0.8s">
+            <div class="bottle-visual"></div>
+            <div class="bottle-message">
+              <div class="polaroid-ocean">
+                <img
+                  src="asset/4.jpg"
+                  alt="Us"
+                  onerror="this.src = 'https://picsum.photos/403'"
+                />
+                <span class="couple-tag">Kaiden & Orven</span>
+              </div>
+              <p class="bottle-story">
+                Love our dates! You always say yes to my random ideas. You
+                really are the best partner ever 🎀
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottle 5: Photobooth -->
+          <div class="glass-bottle" style="animation-delay: 1.5s">
+            <div class="bottle-visual"></div>
+            <div class="bottle-message">
+              <div class="polaroid-ocean">
+                <img
+                  src="asset/5.jpg"
+                  alt="Us"
+                  onerror="this.src = 'https://picsum.photos/404'"
+                />
+                <span class="couple-tag">Kaiden & Orven</span>
+              </div>
+              <p class="bottle-story">
+                My favorite time of the day? TIME WITH YOU! Kalo udah bareng,
+                rasanya ga akan ada tempat di bumi yang lebih indah selain sama
+                kamu.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottle 6: Night Out -->
+          <div class="glass-bottle" style="animation-delay: 0.2s">
+            <div class="bottle-visual"></div>
+            <div class="bottle-message">
+              <div class="polaroid-ocean">
+                <img
+                  src="asset/6.jpg"
+                  alt="Us"
+                  onerror="this.src = 'https://picsum.photos/405'"
+                />
+                <span class="couple-tag">Kaiden & Orven</span>
+              </div>
+              <p class="bottle-story">
+                Late night hangs. Mau sampai jam berapa atau mau ngapain aja aku
+                ga peduli, asalkan selalu ada kamu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

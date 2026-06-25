@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>A Letter for You</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=La+Belle+Aurore&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="page-transition"></div>
+
+    <div id="music-player" class="ocean-pill">
+      <button id="music-btn" class="shell-btn">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      </button>
+      <div class="music-info">
+        <span class="music-title">5 Months of Waves</span>
+        <span class="music-artist">Kaiden & Orven</span>
+      </div>
+    </div>
+
+    <div id="app-content">
+      <main class="ocean-depths-container">
+        <a href="index.html" class="nav-return dark-return" data-nav>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Back to Shore
+        </a>
+
+        <!-- PART 1: The Floating Paper (Typing Reveal) -->
+        <section class="floating-paper-section">
+          <div class="water-background-top"></div>
+
+          <div class="floating-parchment" id="letter-trigger">
+            <p class="parchment-date">Month Five. And still counting.</p>
+            <h2 class="parchment-salutation">Untuk manusia paling special,</h2>
+
+            <div class="typing-container" id="typing-output"></div>
+          </div>
+
+          <div class="scroll-down-hint">
+            <span>Dive deeper</span>
+            <div class="dive-line"></div>
+          </div>
+        </section>
+
+        <!-- PART 2: The Tide Pool (Tap to Reveal) -->
+        <section class="tide-pool-section">
+          <div class="tide-pool-intro">
+            <h2>The Tide Pool</h2>
+            <p>
+              Tap airnya buat liat apa yang aku rasain ke kamu akhir-akhir ini.
+            </p>
+          </div>
+
+          <div class="tide-pool-grid">
+            <div class="pool-ripple-box">
+              <div class="pool-surface"></div>
+              <div class="pool-secret">
+                I seriously hit the jackpot with you. Luckiest person alive.
+              </div>
+            </div>
+            <div class="pool-ripple-box">
+              <div class="pool-surface"></div>
+              <div class="pool-secret">
+                Makasih udah jadi comfort zone paling nyaman buat aku.
+              </div>
+            </div>
+            <div class="pool-ripple-box">
+              <div class="pool-surface"></div>
+              <div class="pool-secret">
+                Your vibe matches mine perfectly. Kita emang sefrekuensi.
+              </div>
+            </div>
+            <div class="pool-ripple-box">
+              <div class="pool-surface"></div>
+              <div class="pool-secret">
+                Lima bulan, dan rasanya aku makin sayang tiap harinya.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PART 3: Stargazing (Hopes) -->
+        <section class="stargazing-section">
+          <div class="night-sky-bg"></div>
+
+          <div class="stargazing-content">
+            <h2 class="stars-title">Written in the Stars</h2>
+            <p class="stars-sub">
+              Harapan-harapan kecilku buat kita ke depannya.
+            </p>
+
+            <div class="constellation-path">
+              <div class="star-node reveal-star">
+                <span class="star-dot"></span>
+                <div class="star-text">
+                  <h3>More Random Adventures</h3>
+                  <p>
+                    Semoga kita akan melakukan banyak petualangan bareng, cobain
+                    hal baru, dan bikin memori seru yang nggak bakal terlupakan.
+                  </p>
+                </div>
+              </div>
+
+              <div class="star-node reveal-star align-right">
+                <span class="star-dot"></span>
+                <div class="star-text">
+                  <h3>Growing Together</h3>
+                  <p>
+                    Kita harus sama-sama terus berkembang ya! Saling support
+                    mimpi masing-masing dan saling ngingetin buat jadi versi
+                    terbaik.
+                  </p>
+                </div>
+              </div>
+
+              <div class="star-node reveal-star">
+                <span class="star-dot"></span>
+                <div class="star-text">
+                  <h3>Endless Laughter</h3>
+                  <p>
+                    Semoga kita nggak pernah kehabisan bahan obrolan, dan jokes
+                    receh kita selalu berhasil bikin kita ketawa lepas.
+                  </p>
+                </div>
+              </div>
+
+              <div class="star-node reveal-star align-right">
+                <span class="star-dot"></span>
+                <div class="star-text">
+                  <h3>Stronger Us</h3>
+                  <p>
+                    Apapun badainya nanti, we face it together. No letting go.
+                    Kita hadapin semuanya bareng-bareng ya.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="final-signature reveal-star">
+              Kaiden & Orven <br /><span>5 Months & beyond.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
